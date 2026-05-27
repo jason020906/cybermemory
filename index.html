@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberMemory - Jeu BTS SIO SLAM</title>
+  <meta name="description" content="CyberMemory est un mini-jeu de memory sur la cybersécurité, compatible GitHub Pages." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <nav class="topbar" aria-label="Navigation principale">
+        <a class="brand" href="index.html" aria-label="Accueil CyberMemory">
+          <span class="brand-icon">🛡️</span>
+          <span>CyberMemory</span>
+        </a>
+
+        <div class="top-actions">
+          <button class="ghost-button" id="rulesBtn" type="button">Règles</button>
+          <button class="ghost-button" id="resetScoresBtn" type="button">Réinitialiser scores</button>
+        </div>
+      </nav>
+
+      <section class="hero-content">
+        <div>
+          <p class="eyebrow">Projet compatible GitHub Pages</p>
+          <h1>Memory cybersécurité</h1>
+          <p class="hero-text">
+            Retrouve les bonnes paires entre les notions de cybersécurité et leurs définitions.
+            Ton score dépend du temps, du nombre de coups et de la difficulté choisie.
+          </p>
+        </div>
+
+        <form class="player-card" id="startForm">
+          <label for="pseudo">Pseudo du joueur</label>
+          <input id="pseudo" name="pseudo" type="text" maxlength="18" placeholder="Ex : Kamina" required />
+
+          <label for="difficulty">Difficulté</label>
+          <select id="difficulty" name="difficulty">
+            <option value="easy">Facile - 6 paires</option>
+            <option value="medium" selected>Moyen - 8 paires</option>
+            <option value="hard">Difficile - 10 paires</option>
+          </select>
+
+          <button class="primary-button" type="submit">Démarrer la partie</button>
+        </form>
+      </section>
+    </header>
+
+    <main>
+      <section class="game-panel" aria-label="Zone de jeu">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Joueur</span>
+            <strong id="currentPlayer">-</strong>
+          </div>
+          <div class="stat-card">
+            <span>Temps</span>
+            <strong id="timer">00:00</strong>
+          </div>
+          <div class="stat-card">
+            <span>Coups</span>
+            <strong id="moves">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Paires</span>
+            <strong><span id="pairsFound">0</span>/<span id="pairsTotal">0</span></strong>
+          </div>
+        </div>
+
+        <div class="game-actions">
+          <button class="secondary-button" id="restartBtn" type="button">Recommencer</button>
+          <p id="gameMessage" class="game-message">Entre un pseudo puis démarre une partie.</p>
+        </div>
+
+        <div class="board" id="board" aria-live="polite"></div>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card">
+          <h2>Classement local</h2>
+          <p>
+            Le classement est enregistré dans le navigateur avec LocalStorage.
+            Il fonctionne directement sur GitHub Pages, sans serveur ni base MySQL.
+          </p>
+          <ol class="score-list" id="scoreList"></ol>
+        </article>
+
+        <article class="info-card">
+          <h2>Compétences BTS SIO SLAM</h2>
+          <ul>
+            <li>Développement d'une interface web responsive.</li>
+            <li>Manipulation du DOM en JavaScript.</li>
+            <li>Gestion d'un état de jeu : score, temps, difficulté.</li>
+            <li>Persistance locale des scores avec LocalStorage.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="rulesDialog" class="dialog-box">
+    <button class="close-dialog" id="closeRulesBtn" type="button" aria-label="Fermer">×</button>
+    <h2>Règles du jeu</h2>
+    <p>
+      Clique sur deux cartes. Si la notion et sa définition correspondent, la paire reste visible.
+      Sinon, les cartes se retournent. Le but est de finir avec le moins de coups possible.
+    </p>
+    <p>
+      Le score augmente si tu termines rapidement, avec peu d'erreurs et sur une difficulté élevée.
+    </p>
+  </dialog>
+
+  <dialog id="victoryDialog" class="dialog-box">
+    <h2>Partie terminée 🎉</h2>
+    <p id="victoryText"></p>
+    <button class="primary-button" id="closeVictoryBtn" type="button">Fermer</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
